@@ -38,7 +38,12 @@ let adminSdk;
 let database;
 
 function firebaseAdmin() {
-    if (!adminSdk) adminSdk = require('firebase-admin');
+    if (!adminSdk) {
+        adminSdk = {
+            ...require('firebase-admin/app'),
+            ...require('firebase-admin/firestore')
+        };
+    }
     return adminSdk;
 }
 
@@ -71,19 +76,19 @@ function firestore() {
         }
 
         app = admin.initializeApp({
-            credential: admin.credential.cert(credentials),
+            credential: admin.cert(credentials),
             projectId
         });
     } else if (process.env.GOOGLE_APPLICATION_CREDENTIALS) {
         app = admin.initializeApp({
-            credential: admin.credential.applicationDefault(),
+            credential: admin.applicationDefault(),
             projectId
         });
     } else {
         throw new Error('Firebase server credentials are not configured.');
     }
 
-    database = app.firestore();
+    database = admin.getFirestore(app);
     return database;
 }
 
@@ -421,8 +426,8 @@ async function createSession(snapshot) {
                 referenceHash: secretHash(secret),
                 status: 'active',
                 revision: '1',
-                createdAt: admin.firestore.FieldValue.serverTimestamp(),
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                createdAt: admin.FieldValue.serverTimestamp(),
+                updatedAt: admin.FieldValue.serverTimestamp()
             });
 
             return reference;
@@ -557,9 +562,9 @@ async function updateSession(reference, snapshot, expectedRevision) {
                 tag: encrypted.tag,
                 payloadId,
                 chunkCount,
-                ciphertext: admin.firestore.FieldValue.delete(),
+                ciphertext: admin.FieldValue.delete(),
                 revision: nextRevision,
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                updatedAt: admin.FieldValue.serverTimestamp()
             });
         });
 
@@ -605,13 +610,13 @@ async function revokeSession(reference) {
 
         transaction.update(document, {
             status: 'revoked',
-            encryption: admin.firestore.FieldValue.delete(),
-            iv: admin.firestore.FieldValue.delete(),
-            tag: admin.firestore.FieldValue.delete(),
-            ciphertext: admin.firestore.FieldValue.delete(),
-            payloadId: admin.firestore.FieldValue.delete(),
-            chunkCount: admin.firestore.FieldValue.delete(),
-            updatedAt: admin.firestore.FieldValue.serverTimestamp()
+            encryption: admin.FieldValue.delete(),
+            iv: admin.FieldValue.delete(),
+            tag: admin.FieldValue.delete(),
+            ciphertext: admin.FieldValue.delete(),
+            payloadId: admin.FieldValue.delete(),
+            chunkCount: admin.FieldValue.delete(),
+            updatedAt: admin.FieldValue.serverTimestamp()
         });
     });
 
