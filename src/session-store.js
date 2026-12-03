@@ -52,8 +52,10 @@ function firestore() {
 
     let app;
 
-    if (admin.apps.length) {
-        app = admin.app();
+    const existingApps = admin.getApps();
+
+    if (existingApps.length) {
+        app = existingApps[0];
     } else if (raw) {
         let credentials;
 
