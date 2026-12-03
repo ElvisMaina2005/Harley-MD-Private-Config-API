@@ -181,11 +181,17 @@ function validateSnapshot(snapshot) {
     for (const [name, contents] of Object.entries(payload.files)) {
         if (
             typeof name !== 'string' ||
-            !/^[a-zA-Z0-9_.-]+\.json$/.test(name) ||
-            typeof contents !== 'string' ||
-            contents.length > 20 * 1024 * 1024
+            !/^[a-zA-Z0-9_.-]+\.json$/.test(name)
         ) {
-            throw new Error('Invalid session file entry.');
+            throw new Error('Session file has an unsupported filename.');
+        }
+
+        if (typeof contents !== 'string') {
+            throw new Error('Session file content must be a Base64 string.');
+        }
+
+        if (contents.length > 20 * 1024 * 1024) {
+            throw new Error('Session file exceeds the 20 MiB Base64 limit.');
         }
 
         try {

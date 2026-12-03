@@ -121,7 +121,7 @@ test('rejects invalid session filenames', () => {
 
     assert.throws(
         () => validateSnapshot(snapshot),
-        /Invalid session file entry/
+        /unsupported filename/
     );
 });
 
