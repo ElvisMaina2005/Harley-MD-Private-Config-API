@@ -115,12 +115,12 @@ test('accepts Baileys filenames containing WhatsApp JID characters', () => {
             'creds.json': Buffer.from(
                 JSON.stringify({ registered: true })
             ).toString('base64'),
-            '123456789@s.whatsapp.net.json': Buffer.from('{}').toString('base64')
+            '123456789:12@s.whatsapp.net.json': Buffer.from('{}').toString('base64')
         }
     })).toString('base64');
 
     const result = validateSnapshot(snapshot);
-    assert.ok(result.files['123456789@s.whatsapp.net.json']);
+    assert.ok(result.files['123456789:12@s.whatsapp.net.json']);
 });
 test('rejects invalid session filenames', () => {
     const snapshot = Buffer.from(JSON.stringify({

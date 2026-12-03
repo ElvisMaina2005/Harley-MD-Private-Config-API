@@ -186,7 +186,7 @@ function validateSnapshot(snapshot) {
     for (const [name, contents] of Object.entries(payload.files)) {
         if (
             typeof name !== 'string' ||
-            !/^[a-zA-Z0-9_.@-]+\.json$/.test(name)
+            !/^[a-zA-Z0-9_.@:-]+\.json$/.test(name)
         ) {
             throw new Error('Session file has an unsupported filename.');
         }
