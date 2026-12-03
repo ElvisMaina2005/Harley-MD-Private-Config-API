@@ -233,7 +233,7 @@ app.use((err, req, res, next) => {
 
     // Do not log request bodies, authorization headers or secrets.
     if (status >= 500) {
-        console.error('[API] Internal request failure.');
+        console.error('[API] Internal request failure.', { name: err.name, code: err.code || 'NO_ERROR_CODE' });
     }
 
     res.status(status).json({
