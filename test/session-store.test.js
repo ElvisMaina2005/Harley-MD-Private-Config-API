@@ -107,6 +107,21 @@ test('rejects unregistered session credentials', () => {
     );
 });
 
+test('accepts Baileys filenames containing WhatsApp JID characters', () => {
+    const snapshot = Buffer.from(JSON.stringify({
+        version: 1,
+        format: 'baileys-multi-file',
+        files: {
+            'creds.json': Buffer.from(
+                JSON.stringify({ registered: true })
+            ).toString('base64'),
+            '123456789@s.whatsapp.net.json': Buffer.from('{}').toString('base64')
+        }
+    })).toString('base64');
+
+    const result = validateSnapshot(snapshot);
+    assert.ok(result.files['123456789@s.whatsapp.net.json']);
+});
 test('rejects invalid session filenames', () => {
     const snapshot = Buffer.from(JSON.stringify({
         version: 1,
